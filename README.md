@@ -1,49 +1,64 @@
-# TDD / BDD Final Project Template
+# Product Catalog Microservice – TDD / BDD Final Project
 
-This repository contains the template to be used for the Final Project for the Coursera course **Introduction to TDD/BDD**.
+A RESTful microservice that serves as the product catalog backend for an eCommerce application. Administrators use the web UI to create, read, update, delete, list and search products.
 
-## Usage
+Built with **Python, Flask and SQLAlchemy (PostgreSQL)**, developed using **Test Driven Development (TDD)**, and validated with **Behavior Driven Development (BDD)** using **Behave and Selenium**.
 
-This repository is to be used as a template to create your own repository in your own GitHub account. No need to Fork it as it has been set up as a Template. This will avoid confusion when making Pull Requests in the future.
+## Product Model
 
-From the GitHub **Code** page, press the green **Use this template** button to create your own repository from this template. 
+| Attribute   | Description                                               |
+|-------------|-----------------------------------------------------------|
+| id          | Unique id of the product                                  |
+| name        | Name of the product                                       |
+| description | Description of the product                                |
+| price       | Price of the product                                      |
+| available   | True if the product is available, otherwise False         |
+| category    | UNKNOWN, CLOTHS, FOOD, HOUSEWARES, AUTOMOTIVE or TOOLS    |
 
-Name your repo: `tdd-bdd-final-project`.
+## REST API
 
-## Setup
+| Method | Endpoint                         | Action                         |
+|--------|----------------------------------|--------------------------------|
+| POST   | `/products`                      | Create a product               |
+| GET    | `/products/<id>`                 | Read a product                 |
+| PUT    | `/products/<id>`                 | Update a product               |
+| DELETE | `/products/<id>`                 | Delete a product               |
+| GET    | `/products`                      | List all products              |
+| GET    | `/products?name=<name>`          | List products by name          |
+| GET    | `/products?category=<category>`  | List products by category      |
+| GET    | `/products?available=<true/false>` | List products by availability |
 
-After entering the lab environment you will need to run the `setup.sh` script in the `./bin` folder to install the prerequisite software.
+## Project Tasks
+
+1. **Fake data** – `tests/factories.py` generates fake products with factory_boy.
+2. **Model tests (TDD)** – `tests/test_models.py` tests Read, Update, Delete, List All, Find by Name, Find by Category and Find by Availability.
+3. **Route tests (TDD)** – `tests/test_routes.py` tests the REST endpoints for Read, Update, Delete, List All and List by Name, Category and Availability.
+4. **REST API** – `service/routes.py` implements the endpoints above.
+5. **BDD data loading** – `features/steps/load_steps.py` loads the background products through the REST API before each scenario.
+6. **BDD scenarios** – `features/products.feature` covers Read, Update, Delete, List All and Search by Name, Category and Availability in the admin UI.
+7. **Step definitions** – `features/steps/web_steps.py` implements button clicks, result checks and flash message checks with Selenium.
+
+## Running the Tests
+
+Install dependencies:
 
 ```bash
 bash bin/setup.sh
 ```
 
-Then you must exit the shell and start a new one for the Python virtual environment to be activated.
+Run the unit tests with coverage:
 
 ```bash
-exit
+nosetests
 ```
 
-## Tasks
-
-In this project you will use good Test Driven Development (TDD) and Behavior Driven Development (BDD) techniques to write TDD test cases, BDD scenarios, and code, updating the following files:
+Start the service and run the BDD tests:
 
 ```bash
-tests/test_models.py
-tests/test_routes.py
-service/routes.py
-features/products.feature
-features/steps/load_steps.py
+honcho start
+behave
 ```
-
-You will be given partial implementations in each of these files to get you started. Use those implementations as examples of the code you should write.
 
 ## License
 
-Licensed under the Apache License. See [LICENSE](/LICENSE)
-
-## Author
-
-John Rofrano, Senior Technical Staff Member, DevOps Champion, @ IBM Research
-
-## <h3 align="center"> © IBM Corporation 2023. All rights reserved. <h3/>
+Licensed under the Apache License. See [LICENSE](LICENSE).
